@@ -11,6 +11,7 @@ import android.widget.SeekBar;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.content.Intent;
 import androidx.appcompat.app.AppCompatActivity;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -46,13 +47,11 @@ public class BookingActivity extends AppCompatActivity {
         btnBookFlight = findViewById(R.id.btnBookFlight);
         btnViewBookings = findViewById(R.id.btnViewBookings);
 
-        // Tampilkan email user dari Intent Login
         String userEmail = getIntent().getStringExtra("USER_EMAIL");
         if (userEmail != null) {
             txtWelcomeUser.setText("Logged in as: " + userEmail);
         }
 
-        // Isi pilihan rute pada Spinner
         String[] routes = {
                 "Jakarta (CGK) - Bali (DPS)",
                 "Jakarta (CGK) - Singapore (SIN)",
@@ -63,7 +62,6 @@ public class BookingActivity extends AppCompatActivity {
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinnerRoute.setAdapter(adapter);
 
-        // Listener SeekBar (nilai 1 sampai 5)
         seekBarPassengers.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
@@ -78,13 +76,10 @@ public class BookingActivity extends AppCompatActivity {
             public void onStopTrackingTouch(SeekBar seekBar) {}
         });
 
-        // Tombol Simpan ke Firestore
         btnBookFlight.setOnClickListener(v -> saveBookingToFirestore());
 
-        // Tombol Lihat Daftar Booking (nanti disambungkan ke ViewBookingActivity setelah merge)
         btnViewBookings.setOnClickListener(v -> {
-            Toast.makeText(this, "Will open ViewBookingActivity after merge!", Toast.LENGTH_SHORT).show();
-        });
+            startActivity(new Intent(BookingActivity.this, ViewBookingActivity.class));        });
     }
 
     private void saveBookingToFirestore() {
@@ -98,7 +93,6 @@ public class BookingActivity extends AppCompatActivity {
         String flightClass = radioBusiness.isChecked() ? "Business" : "Economy";
         boolean extraBaggage = checkExtraBaggage.isChecked();
 
-        // Generate ID dokumen otomatis dari Firestore
         DocumentReference newDocRef = db.collection("Bookings").document();
         String bookingId = newDocRef.getId();
 
