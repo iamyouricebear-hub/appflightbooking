@@ -21,6 +21,16 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+fitur-crud
+        <activity
+            android:name=".ViewBookingActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".DetailBookingActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
 
         <activity
             android:name=".RegisterActivity"
@@ -34,6 +44,7 @@
             android:name=".MainActivity"
             android:exported="false" />
 
+ master
     </application>
 
 </manifest>
