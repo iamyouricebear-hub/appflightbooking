@@ -8,7 +8,9 @@ import android.widget.ArrayAdapter;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import java.text.NumberFormat;
 import java.util.List;
+import java.util.Locale;
 
 public class BookingAdapter extends ArrayAdapter<BookingModel> {
 
@@ -27,6 +29,7 @@ public class BookingAdapter extends ArrayAdapter<BookingModel> {
         TextView txtItemRoute = convertView.findViewById(R.id.txtItemRoute);
         TextView txtItemPassenger = convertView.findViewById(R.id.txtItemPassenger);
         TextView txtItemDetails = convertView.findViewById(R.id.txtItemDetails);
+        TextView txtItemPrice = convertView.findViewById(R.id.txtItemPrice);
 
         BookingModel booking = getItem(position);
         if (booking != null) {
@@ -34,8 +37,10 @@ public class BookingAdapter extends ArrayAdapter<BookingModel> {
             txtItemPassenger.setText("Passenger: " + booking.getPassengerName() + " (" + booking.getFlightClass() + ")");
             String baggageText = booking.isExtraBaggage() ? "Yes (+20kg)" : "No";
             txtItemDetails.setText("Seats: " + booking.getPassengerCount() + " | Extra Baggage: " + baggageText);
-        }
 
+            NumberFormat rupiahFormat = NumberFormat.getNumberInstance(new Locale("id", "ID"));
+            txtItemPrice.setText("Total: Rp " + rupiahFormat.format(booking.getTotalPrice()));
+        }
         return convertView;
     }
 }

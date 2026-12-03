@@ -39,5 +39,15 @@
             android:text="Seats: 2 | Extra Baggage: Yes"
             android:textColor="#607D8B"
             android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/txtItemPrice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Total: Rp 1.200.000"
+            android:textColor="#2E7D32"
+            android:textSize="15sp"
+            android:textStyle="bold" />
     </LinearLayout>
 </LinearLayout>
