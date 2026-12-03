@@ -3,124 +3,147 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="20dp">
+    android:background="#F4F7FB">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Book Your Flight"
-            android:textSize="24sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/txtWelcomeUser"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="20dp"
-            android:text="Welcome!"
-            android:textSize="14sp" />
-
-        <!-- 1. Text Input -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Passenger Full Name"
-            android:textStyle="bold" />
-
-        <EditText
-            android:id="@+id/editPassengerName"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            android:hint="Enter passenger name"
-            android:inputType="textPersonName" />
+            android:background="#1565C0"
+            android:orientation="vertical"
+            android:padding="24dp">
 
-        <!-- 2. Selection (Spinner) -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Select Flight Route"
-            android:textStyle="bold" />
-
-        <Spinner
-            android:id="@+id/spinnerRoute"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginBottom="16dp" />
-
-        <!-- 3. Radio Button -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Cabin Class"
-            android:textStyle="bold" />
-
-        <RadioGroup
-            android:id="@+id/radioGroupClass"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            android:orientation="horizontal">
-
-            <RadioButton
-                android:id="@+id/radioEconomy"
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="24dp"
-                android:checked="true"
-                android:text="Economy" />
+                android:text="Book Your Flight"
+                android:textColor="#FFFFFF"
+                android:textSize="24sp"
+                android:textStyle="bold" />
 
-            <RadioButton
-                android:id="@+id/radioBusiness"
+            <TextView
+                android:id="@+id/txtWelcomeUser"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Business" />
-        </RadioGroup>
+                android:layout_marginTop="4dp"
+                android:text="Welcome!"
+                android:textColor="#BBDEFB"
+                android:textSize="14sp" />
+        </LinearLayout>
 
-        <!-- 4. SeekBar -->
-        <TextView
-            android:id="@+id/txtPassengerCount"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Number of Passengers: 1"
-            android:textStyle="bold" />
-
-        <SeekBar
-            android:id="@+id/seekBarPassengers"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="16dp"
-            android:max="4"
-            android:progress="0" />
+            android:layout_margin="16dp"
+            android:background="@drawable/bg_card"
+            android:elevation="3dp"
+            android:orientation="vertical"
+            android:padding="20dp">
 
-        <!-- 5. CheckBox -->
-        <CheckBox
-            android:id="@+id/checkExtraBaggage"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="24dp"
-            android:text="Add Extra Baggage (+20kg)" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Passenger Full Name"
+                android:textColor="#263238"
+                android:textStyle="bold" />
 
-        <!-- 6. Button -->
-        <Button
-            android:id="@+id/btnBookFlight"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            android:text="Book Flight" />
+            <EditText
+                android:id="@+id/editPassengerName"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginBottom="16dp"
+                android:hint="Enter passenger name"
+                android:inputType="textPersonName" />
 
-        <Button
-            android:id="@+id/btnViewBookings"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="View My Bookings" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Select Flight Route"
+                android:textColor="#263238"
+                android:textStyle="bold" />
 
+            <Spinner
+                android:id="@+id/spinnerRoute"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginBottom="16dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Cabin Class"
+                android:textColor="#263238"
+                android:textStyle="bold" />
+
+            <RadioGroup
+                android:id="@+id/radioGroupClass"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/radioEconomy"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="24dp"
+                    android:checked="true"
+                    android:text="Economy" />
+
+                <RadioButton
+                    android:id="@+id/radioBusiness"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Business" />
+            </RadioGroup>
+
+            <TextView
+                android:id="@+id/txtPassengerCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Number of Passengers: 1"
+                android:textColor="#263238"
+                android:textStyle="bold" />
+
+            <SeekBar
+                android:id="@+id/seekBarPassengers"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="16dp"
+                android:max="4"
+                android:progress="0"
+                android:progressTint="#1565C0"
+                android:thumbTint="#1565C0" />
+
+            <CheckBox
+                android:id="@+id/checkExtraBaggage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                android:text="Add Extra Baggage (+20kg)" />
+
+            <Button
+                android:id="@+id/btnBookFlight"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginBottom="10dp"
+                android:backgroundTint="#1565C0"
+                android:text="Book Flight"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnViewBookings"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:text="View My Bookings"
+                android:textColor="#1565C0" />
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>

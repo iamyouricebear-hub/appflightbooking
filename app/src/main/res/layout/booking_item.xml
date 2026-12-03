@@ -2,30 +2,42 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:padding="16dp">
+    android:paddingVertical="6dp">
 
-    <TextView
-        android:id="@+id/txtItemRoute"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Jakarta (CGK) - Bali (DPS)"
-        android:textSize="18sp"
-        android:textStyle="bold" />
+        android:background="@drawable/bg_card"
+        android:elevation="2dp"
+        android:orientation="vertical"
+        android:padding="16dp">
 
-    <TextView
-        android:id="@+id/txtItemPassenger"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:text="Passenger: Zara | Class: Business"
-        android:textSize="14sp" />
+        <TextView
+            android:id="@+id/txtItemRoute"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Jakarta (CGK) - Bali (DPS)"
+            android:textColor="#1565C0"
+            android:textSize="17sp"
+            android:textStyle="bold" />
 
-    <TextView
-        android:id="@+id/txtItemDetails"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="2dp"
-        android:text="Passengers: 2 | Extra Baggage: Yes"
-        android:textSize="13sp" />
+        <TextView
+            android:id="@+id/txtItemPassenger"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Passenger: Nada (Business)"
+            android:textColor="#263238"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtItemDetails"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Seats: 2 | Extra Baggage: Yes"
+            android:textColor="#607D8B"
+            android:textSize="13sp" />
+    </LinearLayout>
 </LinearLayout>
